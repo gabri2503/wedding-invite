@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import de from "../assets/languages/de.svg";
+import hr from "../assets/languages/hr.svg";
+import vn from "../assets/languages/vn.svg";
+
+const flags = [
+  { code: "de", label: "Deutsch", src: de },
+  { code: "hr", label: "Hrvatski", src: hr },
+  { code: "vi", label: "Tiếng Việt", src: vn },
+];
+---
+
+<dialog id="language-prompt">
+  <div class="flags">
+    {flags.map((f) => (
+      <a href={`/${f.code}/`} data-lang={f.code}>
+        <Image src={f.src} alt="" width={48} />
+        <span>{f.label}</span>
+      </a>
+    ))}
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("language-prompt") as HTMLDialogElement;
+  if (!localStorage.getItem("lang")) {
+    dialog.showModal();
+
+    dialog.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        localStorage.setItem("lang", link.dataset.lang!);
+      });
+    });
+  }
+</script>
+
+<style>
+  .flags :global(img) {
+    width: 48px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+
+  #language-prompt {
+    transform: scale(1.3);
+    border: none;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  #language-prompt::backdrop {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  #language-prompt::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .flags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .flags a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

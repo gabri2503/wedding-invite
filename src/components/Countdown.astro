@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/IMG_4567.jpg';
+---
+
+<div id="countdown-box">
+    <Image src={photo} alt="Kim und Gabrijel"/>
+</div>
+
+<style>
+    #countdown-box {
+        height: 100vh;
+    }
+
+    #countdown-box :global(img) {
+        width: 105%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+        display: block;
+        filter: grayscale(0%);
+    }
+
+    @media (max-width: 700px) {
+        #countdown-box {
+            height: auto;
+            aspect-ratio: 1 / 1;
+        }
+    }
+</style>

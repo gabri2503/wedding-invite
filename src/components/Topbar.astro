@@ -1,0 +1,29 @@
+---
+import { ui, type Lang } from '../i18n/translations.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+
+<div id="toolbar">
+    <span id="name-text">{t.names}</span>
+</div>
+
+<style>
+    #toolbar{
+        height: 80px; /* vorher 60px */
+        background-color: /*#f9f7f3*/#efdfc1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-left: 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    
+    #name-text{
+        font-size: 3rem;
+        color: black;
+    }
+</style>

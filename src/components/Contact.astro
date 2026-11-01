@@ -1,0 +1,53 @@
+
+<div id="form-lowest-back">
+    <div id="invite-header">
+        <span>Kontakt</span>
+    </div>
+</div>
+<style>
+    #form-lowest-back {
+        --accent: #a97a7a;
+        --accent-soft: #e9dbdb;
+        --text: #3a3333;
+        --border: #ddd2d2;
+
+        min-height: 100vh; /* statt height: 1000px */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 3rem 1rem;
+        box-sizing: border-box;
+        background-color: #f2eada;
+        color: var(--text);
+        font-family:
+            system-ui,
+            -apple-system,
+            "Segoe UI",
+            sans-serif;
+        flex-direction: column;
+    }
+
+
+    #invite-header {
+        text-align: center;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 300;
+        font-size: 4rem;
+        letter-spacing: 0.03em;
+        margin: 10 0 5rem;
+    }
+
+    #invite-header::after {
+        content: "";
+        display: block;
+        width: 160px;
+        height: 2px;
+        margin: 1.5rem auto 0;
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--accent),
+            transparent
+        );
+    }
+</style>
