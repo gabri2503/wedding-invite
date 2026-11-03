@@ -32,7 +32,12 @@
                 <div>
                     <input type="checkbox" name="personen[0][kind]" />
                 </div>
-                <button type="button" class="entfernen" aria-label="Person entfernen" hidden>−</button>
+                <button
+                    type="button"
+                    class="entfernen"
+                    aria-label="Person entfernen"
+                    hidden>−</button
+                >
             </div>
             <button type="button" id="hinzufuegen">Person hinzufügen</button>
 
@@ -56,20 +61,13 @@
                 placeholder="Teile hier sonstiges wie Allergien oder andere Wünsche!"
             ></textarea>
 
-            <label>
-                Hier mit data injection eine finale nachricht machen
-            </label>
             <div id="vegan">
                 <label>
-                    <input
-                        type="checkbox"
-                        name="zusage"
-                        value="yes"
-                    />
+                    <input type="checkbox" name="zusage" value="yes" />
                     Sagen zu
                 </label>
                 <label>
-                    <input type="checkbox" name="zusage" value="no"/>
+                    <input type="checkbox" name="zusage" value="no" />
                     Sagen ab
                 </label>
             </div>
@@ -94,35 +92,28 @@
     let anzahl = 1;
 
     button.addEventListener("click", () => {
-    const vorlage = document.querySelector(".form-name");
-    const neu = vorlage.cloneNode(true);
+        const vorlage = document.querySelector(".form-name");
+        const neu = vorlage.cloneNode(true);
 
-    neu.querySelectorAll("input").forEach((input) => {
-        input.value = "";
-        input.checked = false;
-        input.name = input.name.replace("[0]", `[${anzahl}]`);
-    });
-
-    const minus = neu.querySelector(".entfernen");
-    minus.hidden = false;
-    minus.addEventListener("click", () => neu.remove());
-
-    button.before(neu);
-    anzahl++;
+        neu.querySelectorAll("input").forEach((input) => {
+            input.value = "";
+            input.checked = false;
+            input.name = input.name.replace("[0]", `[${anzahl}]`);
+        });
     });
 
     document.querySelectorAll("#vegan, #zusage").forEach((gruppe) => {
-    const boxen = gruppe.querySelectorAll<HTMLInputElement>("input");
+        const boxen = gruppe.querySelectorAll<HTMLInputElement>("input");
 
-    boxen.forEach((box) => {
-        box.addEventListener("change", () => {
-        if (box.checked) {
-            boxen.forEach((andere) => {
-            if (andere !== box) andere.checked = false;
+        boxen.forEach((box) => {
+            box.addEventListener("change", () => {
+                if (box.checked) {
+                    boxen.forEach((andere) => {
+                        if (andere !== box) andere.checked = false;
+                    });
+                }
             });
-        }
         });
-    });
     });
 </script>
 
@@ -140,7 +131,7 @@
         align-items: center;
         padding: 3rem 1rem;
         box-sizing: border-box;
-        background-color: #f9f7f3;
+        background-color: #ead9cb;
         color: var(--text);
         font-family:
             system-ui,

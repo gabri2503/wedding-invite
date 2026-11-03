@@ -1,6 +1,7 @@
 ---
-import '@fontsource/cormorant-garamond';
-import LanguagePrompt from '../components/LanguagePrompt.astro';
+import "@fontsource/cormorant-garamond";
+import LanguagePrompt from "../components/LanguagePrompt.astro";
+import FallingLeaves from "../components/FallingLeaves.astro";
 ---
 
 <!doctype html>
@@ -14,6 +15,7 @@ import LanguagePrompt from '../components/LanguagePrompt.astro';
 		<title>Einladung</title>
 	</head>
 	<body>
+		<FallingLeaves />
 		<LanguagePrompt />
 		<slot />
 	</body>
@@ -23,11 +25,16 @@ import LanguagePrompt from '../components/LanguagePrompt.astro';
 	html,
 	body {
 		margin: 0;
-		width: 100%;
-		height: 100%;
-		font-family: 'Cormorant Garamond', serif;
+		font-family: "Cormorant Garamond", serif;
 	}
+	
 	:global(input, button, textarea, select) {
-    font: inherit;
-  	}
+		font: inherit;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
 </style>

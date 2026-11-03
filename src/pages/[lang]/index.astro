@@ -18,8 +18,8 @@ const lang = Astro.params.lang as Lang;
 <Layout lang={lang}>
   <Topbar lang={lang} />
   <Countdown lang={lang} />
-  <Infos lang={lang} />
-  <Form lang={lang} />
-  <Contact lang={lang} />
+  <section id="details"><Infos /></section>
+  <section id="einladung"><Form lang={lang} /></section>
+  <section id="kontakt"><Contact /></section>
   <Footer/>
 </Layout>

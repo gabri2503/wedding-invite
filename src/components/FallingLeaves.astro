@@ -1,0 +1,94 @@
+---
+const shapes = [
+    // spitzes Blatt
+    "M12 2C17 6 20 12 17 18C15 21 13 22 12 22C11 22 9 21 7 18C4 12 7 6 12 2Z",
+    // schmales Weidenblatt
+    "M12 1C15 6 15 16 12 23C9 16 9 6 12 1Z",
+    // rundes Birkenblatt
+    "M12 3C18 3 21 9 19 15C17 20 13 22 12 22C11 22 7 20 5 15C3 9 6 3 12 3Z",
+    // Blütenblatt
+    "M12 21C7 18 4 13 5 8C6 4 9 3 12 6C15 3 18 4 19 8C20 13 17 18 12 21Z",
+];
+
+const colors = ["#8a9a6b", "#a3b18a", "#6b7f5a", "#c9b38a", "#d8a7a7"];
+
+const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+
+const leaves = Array.from({ length: 20 }, () => ({
+    shape: pick(shapes),
+    color: pick(colors),
+    left: Math.random() * 100,
+    size: 12 + Math.random() * 16,
+    fall: 10 + Math.random() * 10,
+    sway: 2 + Math.random() * 3,
+    delay: -Math.random() * 20,
+}));
+---
+
+<div class="leaves" aria-hidden="true">
+    {
+        leaves.map((l) => (
+            <div
+                class="leaf"
+                style={`left: ${l.left}%; --size: ${l.size}px; --fall: ${l.fall}s; --sway: ${l.sway}s; --color: ${l.color}; animation-delay: ${l.delay}s;`}
+            >
+                <svg viewBox="0 0 24 24">
+                    <path d={l.shape} />
+                </svg>
+            </div>
+        ))
+    }
+</div>
+
+<style>
+    .leaves {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .leaf {
+        position: absolute;
+        top: -10%;
+        width: var(--size);
+        height: var(--size);
+        animation: fall var(--fall) linear infinite;
+    }
+
+    .leaf svg {
+        width: 100%;
+        height: 100%;
+        fill: var(--color);
+        opacity: 0.7;
+        animation: sway var(--sway) ease-in-out infinite alternate;
+    }
+
+    .vein {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.5);
+        stroke-width: 1;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(115vh);
+        }
+    }
+
+    @keyframes sway {
+        from {
+            transform: translateX(-20px) rotate(-25deg);
+        }
+        to {
+            transform: translateX(20px) rotate(25deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .leaves {
+            display: none;
+        }
+    }
+</style>

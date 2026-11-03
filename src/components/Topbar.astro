@@ -1,29 +1,69 @@
 ---
-import { ui, type Lang } from '../i18n/translations.ts';
+import { ui, type Lang } from "../i18n/translations.ts";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
+
+const links = [
+    { href: "#details", label: t.navDetails },
+    { href: "#einladung", label: t.navInvite },
+    { href: "#kontakt", label: t.navContact },
+];
 ---
 
-<div id="toolbar">
-    <span id="name-text">{t.names}</span>
-</div>
+<header id="toolbar">
+    <div class="inner">
+        <span id="name-text">{t.names}</span>
+        <nav>
+            {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+    </div>
+</header>
 
 <style>
-    #toolbar{
-        height: 80px; /* vorher 60px */
-        background-color: /*#f9f7f3*/#efdfc1;
+    #toolbar {
+        height: 80px;
+        background-color: #ede0d4;
         display: flex;
         justify-content: center;
         align-items: center;
-        padding-left: 0;
         position: sticky;
         top: 0;
         z-index: 100;
     }
-    
-    #name-text{
+
+    .inner {
+        width: 100%;
+        max-width: 1100px;
+        padding: 0 2rem;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #name-text {
         font-size: 3rem;
         color: black;
+    }
+
+    nav {
+        display: flex;
+        gap: 2rem;
+    }
+
+    nav a {
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #3a3333;
+        text-decoration: none;
+        padding-bottom: 2px;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+    }
+
+    nav a:hover {
+        border-color: #a97a7a;
     }
 </style>
