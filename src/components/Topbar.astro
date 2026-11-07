@@ -9,21 +9,60 @@ const links = [
     { href: "#einladung", label: t.navInvite },
     { href: "#kontakt", label: t.navContact },
 ];
+const [first, second] = t.names.split("&").map((s) => s.trim());
 ---
 
 <header id="toolbar">
     <div class="inner">
-        <span id="name-text">{t.names}</span>
+        <span id="name-text"
+            >{first}
+            <svg class="rings" viewBox="0 0 24 16" aria-hidden="true">
+                <circle cx="9" cy="8" r="6"></circle>
+                <circle cx="15" cy="8" r="6"></circle>
+            </svg>
+
+            {second}</span
+        >
         <nav>
             {links.map((l) => <a href={l.href}>{l.label}</a>)}
         </nav>
     </div>
 </header>
 
+<script>
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                const link = document.querySelector(
+                    `nav a[href="#${entry.target.id}"]`,
+                );
+                link?.classList.toggle("active", entry.isIntersecting);
+            });
+        },
+        { rootMargin: "-40% 0px -55% 0px" },
+    );
+
+    document
+        .querySelectorAll("section[id]")
+        .forEach((section) => observer.observe(section));
+</script>
+
 <style>
+    .rings {
+        height: 0.55em;
+        width: auto;
+        margin: 0 0.3em;
+        fill: none;
+        stroke: #a97a7a;
+        stroke-width: 1;
+    }
+    
     #toolbar {
         height: 80px;
         background-color: #ede0d4;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(169, 122, 122, 0.2);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -44,7 +83,9 @@ const links = [
 
     #name-text {
         font-size: 3rem;
-        color: black;
+        font-weight: 300;
+        letter-spacing: 0.02em;
+        color: #3a3333;
     }
 
     nav {
@@ -64,6 +105,10 @@ const links = [
     }
 
     nav a:hover {
+        border-color: #a97a7a;
+    }
+
+    nav a.active {
         border-color: #a97a7a;
     }
 </style>

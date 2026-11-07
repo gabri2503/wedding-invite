@@ -4,7 +4,7 @@ export type Lang = (typeof languages)[number];
 export const ui = {
   de: {
     subtitle: "Wir heiraten",
-    date: "15. Dezember 2026",
+    date: "03. Juli 2027",
     days: "Tage",
     hours: "Stunden",
     minutes: "Minuten",
@@ -27,7 +27,9 @@ export const ui = {
     zusage: "Zusage",
     absage: "Absage",
     senden: "Senden",
-    name: "Name"
+    name: "Name",
+    footerNote: "Wir freuen uns auf Euch!",
+    backToTop: "Zurück nach oben"
   },
   
   hr: {
@@ -55,7 +57,9 @@ export const ui = {
     zusage: "Zusage",
     absage: "Absage",
     senden: "Senden",
-    name: "Name"
+    name: "Name",
+    footerNote: "Danke",
+    backToTop: "Zurück nach oben",
   },
 
   vi: {
@@ -83,6 +87,8 @@ export const ui = {
     zusage: "Zusage",
     absage: "Absage",
     senden: "Senden",
-    name: "Name"
+    name: "Name",
+    footerNote: "Danke",
+    backToTop: "Zurück nach oben",
   },
 };

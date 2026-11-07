@@ -1,14 +1,19 @@
 ---
+import "lenis/dist/lenis.css";
 import "@fontsource/cormorant-garamond";
+import "@fontsource/cormorant-garamond/300.css";
+// import '@fontsource/cormorant-garamond/400-italic.css';
 import LanguagePrompt from "../components/LanguagePrompt.astro";
 import FallingLeaves from "../components/FallingLeaves.astro";
+
+const { lang = "de" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="de">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
@@ -21,20 +26,41 @@ import FallingLeaves from "../components/FallingLeaves.astro";
 	</body>
 </html>
 
+<script>
+	import Lenis from "lenis";
+
+	const topbar = document.getElementById("toolbar");
+
+	new Lenis({
+		autoRaf: true,
+		lerp: 0.06,
+		wheelMultiplier: 0.8,
+		anchors: { offset: -(topbar?.offsetHeight ?? 80) },
+	});
+</script>
+
 <style>
-	html,
-	body {
-		margin: 0;
-		font-family: "Cormorant Garamond", serif;
-	}
-	
-	:global(input, button, textarea, select) {
-		font: inherit;
+	:global(html) {
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
-		html {
-			scroll-behavior: smooth;
-		}
+	:global(body) {
+		margin: 0;
+		overflow-x: clip;
+		font-family: "Cormorant Garamond", serif;
+	}
+
+	:global(*, *::before, *::after) {
+		box-sizing: border-box;
+	}
+
+	:global(img) {
+		max-width: 100%;
+		height: auto;
+	}
+
+	:global(input, button, textarea, select) {
+		font: inherit;
 	}
 </style>

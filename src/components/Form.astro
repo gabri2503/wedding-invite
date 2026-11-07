@@ -77,44 +77,55 @@
 </div>
 
 <script>
-    const ernaehrung = document.querySelectorAll("#vegan input");
-    ernaehrung.forEach((box) => {
-        box.addEventListener("change", () => {
-            if (box.checked) {
-                ernaehrung.forEach((andere) => {
-                    if (andere !== box) andere.checked = false;
-                });
-            }
-        });
+  function updateMessage() {
+    const message = document.getElementById('final-message');
+    if (!message) return;
+    const personen = document.querySelectorAll('.form-name').length;
+    message.textContent =
+      personen === 1
+        ? 'Ich sage hiermit verbindlich zu und freue mich auf euren Tag.'
+        : 'Wir sagen hiermit verbindlich zu und freuen uns auf euren Tag.';
+  }
+
+  document.querySelectorAll('#vegan, #zusage').forEach((gruppe) => {
+    const boxen = gruppe.querySelectorAll<HTMLInputElement>('input');
+    boxen.forEach((box) => {
+      box.addEventListener('change', () => {
+        if (box.checked) {
+          boxen.forEach((andere) => {
+            if (andere !== box) andere.checked = false;
+          });
+        }
+      });
+    });
+  });
+
+  const button = document.getElementById('hinzufuegen') as HTMLButtonElement;
+  let anzahl = 1;
+
+  button.addEventListener('click', () => {
+    const vorlage = document.querySelector('.form-name') as HTMLElement;
+    const neu = vorlage.cloneNode(true) as HTMLElement;
+
+    neu.querySelectorAll('input').forEach((input) => {
+      input.value = '';
+      input.checked = false;
+      input.name = input.name.replace('[0]', `[${anzahl}]`);
     });
 
-    const button = document.getElementById("hinzufuegen");
-    let anzahl = 1;
-
-    button.addEventListener("click", () => {
-        const vorlage = document.querySelector(".form-name");
-        const neu = vorlage.cloneNode(true);
-
-        neu.querySelectorAll("input").forEach((input) => {
-            input.value = "";
-            input.checked = false;
-            input.name = input.name.replace("[0]", `[${anzahl}]`);
-        });
+    const minus = neu.querySelector('.entfernen') as HTMLButtonElement;
+    minus.hidden = false;
+    minus.addEventListener('click', () => {
+      neu.remove();
+      updateMessage();
     });
 
-    document.querySelectorAll("#vegan, #zusage").forEach((gruppe) => {
-        const boxen = gruppe.querySelectorAll<HTMLInputElement>("input");
+    button.before(neu);
+    anzahl++;
+    updateMessage();
+  });
 
-        boxen.forEach((box) => {
-            box.addEventListener("change", () => {
-                if (box.checked) {
-                    boxen.forEach((andere) => {
-                        if (andere !== box) andere.checked = false;
-                    });
-                }
-            });
-        });
-    });
+  updateMessage();
 </script>
 
 <style>
