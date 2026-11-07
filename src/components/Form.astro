@@ -3,9 +3,8 @@
 ---
 
 <div id="form-lowest-back">
-    <div id="invite-header">
-        <span>Einladung</span>
-    </div>
+    <h2 id="invite-header">Einladung</h2>
+
     <div id="form-background">
         <form action="">
             <div id="personen-kopf">
@@ -19,6 +18,7 @@
                         name="personen[0][vorname]"
                         required
                         placeholder="Vorname"
+                        autocomplete="given-name"
                     />
                 </div>
                 <div>
@@ -27,10 +27,15 @@
                         name="personen[0][nachname]"
                         required
                         placeholder="Nachname"
+                        autocomplete="family-name"
                     />
                 </div>
                 <div>
-                    <input type="checkbox" name="personen[0][kind]" />
+                    <input
+                        type="checkbox"
+                        name="personen[0][kind]"
+                        aria-label="Kind"
+                    />
                 </div>
                 <button
                     type="button"
@@ -41,7 +46,7 @@
             </div>
             <button type="button" id="hinzufuegen">Person hinzufügen</button>
 
-            <div id="vegan">
+            <div id="ernaehrung" class="pills">
                 <label>
                     <input
                         type="checkbox"
@@ -55,13 +60,16 @@
                     Vegan
                 </label>
             </div>
-            <label> Sonstige Wünsche </label>
+
+            <label for="wuensche">Sonstige Wünsche</label>
             <textarea
+                id="wuensche"
+                name="wuensche"
                 rows="4"
                 placeholder="Teile hier sonstiges wie Allergien oder andere Wünsche!"
             ></textarea>
 
-            <div id="vegan">
+            <div id="zusage" class="pills">
                 <label>
                     <input type="checkbox" name="zusage" value="yes" />
                     Sagen zu
@@ -71,61 +79,50 @@
                     Sagen ab
                 </label>
             </div>
+
             <button type="submit">Senden</button>
         </form>
     </div>
 </div>
 
 <script>
-  function updateMessage() {
-    const message = document.getElementById('final-message');
-    if (!message) return;
-    const personen = document.querySelectorAll('.form-name').length;
-    message.textContent =
-      personen === 1
-        ? 'Ich sage hiermit verbindlich zu und freue mich auf euren Tag.'
-        : 'Wir sagen hiermit verbindlich zu und freuen uns auf euren Tag.';
-  }
-
-  document.querySelectorAll('#vegan, #zusage').forEach((gruppe) => {
-    const boxen = gruppe.querySelectorAll<HTMLInputElement>('input');
-    boxen.forEach((box) => {
-      box.addEventListener('change', () => {
-        if (box.checked) {
-          boxen.forEach((andere) => {
-            if (andere !== box) andere.checked = false;
-          });
-        }
-      });
-    });
-  });
-
-  const button = document.getElementById('hinzufuegen') as HTMLButtonElement;
-  let anzahl = 1;
-
-  button.addEventListener('click', () => {
-    const vorlage = document.querySelector('.form-name') as HTMLElement;
-    const neu = vorlage.cloneNode(true) as HTMLElement;
-
-    neu.querySelectorAll('input').forEach((input) => {
-      input.value = '';
-      input.checked = false;
-      input.name = input.name.replace('[0]', `[${anzahl}]`);
+    // In jeder Pillen-Gruppe darf höchstens eine Option gewählt sein
+    document.querySelectorAll(".pills").forEach((gruppe) => {
+        const boxen = gruppe.querySelectorAll<HTMLInputElement>("input");
+        boxen.forEach((box) => {
+            box.addEventListener("change", () => {
+                if (box.checked) {
+                    boxen.forEach((andere) => {
+                        if (andere !== box) andere.checked = false;
+                    });
+                }
+            });
+        });
     });
 
-    const minus = neu.querySelector('.entfernen') as HTMLButtonElement;
-    minus.hidden = false;
-    minus.addEventListener('click', () => {
-      neu.remove();
-      updateMessage();
+    // Weitere Person hinzufügen
+    const button = document.getElementById("hinzufuegen") as HTMLButtonElement;
+    let anzahl = 1;
+
+    button.addEventListener("click", () => {
+        const vorlage = document.querySelector(".form-name") as HTMLElement;
+        const neu = vorlage.cloneNode(true) as HTMLElement;
+
+        neu.querySelectorAll("input").forEach((input) => {
+            input.value = "";
+            input.checked = false;
+            input.name = input.name.replace("[0]", `[${anzahl}]`);
+        });
+
+        const minus = neu.querySelector(".entfernen") as HTMLButtonElement;
+        minus.hidden = false;
+        minus.addEventListener("click", () => neu.remove());
+
+        button.before(neu);
+        anzahl++;
+
+        neu.querySelector<HTMLInputElement>("input[type='text']")?.focus();
     });
-
-    button.before(neu);
-    anzahl++;
-    updateMessage();
-  });
-
-  updateMessage();
 </script>
 
 <style>
@@ -136,28 +133,45 @@
         --text: #3a3333;
         --border: #ddd2d2;
 
-        min-height: 100vh; /* statt height: 1000px */
+        min-height: 100svh;
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
-        padding: 3rem 1rem;
-        box-sizing: border-box;
+        padding: 5rem 1.5rem;
         background-color: #ead9cb;
         color: var(--text);
-        font-family:
-            system-ui,
-            -apple-system,
-            "Segoe UI",
-            sans-serif;
-        flex-direction: column;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    #invite-header {
+        margin: 0 0 clamp(2.5rem, 6vw, 5rem);
+        text-align: center;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 300;
+        font-size: clamp(2.5rem, 7vw, 4rem);
+        letter-spacing: 0.03em;
+    }
+
+    #invite-header::after {
+        content: "";
+        display: block;
+        width: 160px;
+        height: 2px;
+        margin: 1.5rem auto 0;
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--accent),
+            transparent
+        );
     }
 
     #form-background {
-        background-color: #fff;
         width: 100%;
         max-width: 640px;
-        padding: 3rem 2.5rem;
-        box-sizing: border-box;
+        padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 5vw, 2.5rem);
+        background-color: #fff;
         border-top: 4px solid var(--accent-soft);
         box-shadow: 0 10px 40px rgba(58, 51, 51, 0.06);
     }
@@ -170,19 +184,19 @@
 
     /* Labels klein, fett, nah am Feld */
     form > label {
+        margin-bottom: -0.6rem;
         font-size: 0.85rem;
         font-weight: 600;
         letter-spacing: 0.02em;
-        margin-bottom: -0.6rem;
     }
 
-    /* Alle Felder */
+    /* Alle Felder (mind. 16px, sonst zoomt iOS beim Antippen) */
     input[type="text"],
     textarea {
         width: 100%;
-        box-sizing: border-box;
         padding: 0.75rem 0.9rem;
         font: inherit;
+        font-size: 1rem;
         color: inherit;
         background: #fbfaf8;
         border: 1px solid var(--border);
@@ -207,6 +221,7 @@
         resize: vertical;
     }
 
+    /* Personenzeilen */
     #personen-kopf,
     .form-name {
         display: grid;
@@ -216,10 +231,10 @@
     }
 
     #personen-kopf {
+        margin-bottom: -0.6rem;
         font-size: 0.85rem;
         font-weight: 600;
         letter-spacing: 0.02em;
-        margin-bottom: -0.6rem;
     }
 
     /* "Name*" über beide Namensfelder */
@@ -230,7 +245,8 @@
     /* "Kind" und die Checkbox mittig in ihrer Spalte */
     #personen-kopf span:last-child,
     .form-name > div:nth-child(3) {
-        text-align: center;
+        display: flex;
+        justify-content: center;
     }
 
     .entfernen {
@@ -242,11 +258,6 @@
         color: var(--accent);
         border: 1px solid var(--border);
         border-radius: 50%;
-    }
-
-    .entfernen:hover {
-        border-color: var(--accent);
-        background-color: var(--accent-soft);
     }
 
     input[type="checkbox"] {
@@ -262,29 +273,30 @@
     }
 
     /* "Person hinzufügen" als dezenter Textlink */
-    form > button[type="button"] {
+    #hinzufuegen {
         align-self: flex-start;
-        padding: 0;
+        padding: 0.4rem 0;
         background: none;
         border: none;
         color: var(--accent);
         font-weight: 600;
     }
 
-    form > button[type="button"]::before {
+    #hinzufuegen::before {
         content: "+ ";
     }
 
-    /* Vegetarisch / Vegan als runde Pillen */
-    #vegan {
+    /* Ernährung und Zusage als runde Pillen */
+    .pills {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 0.75rem;
     }
 
-    #vegan label {
+    .pills label {
         position: relative;
-        padding: 0.6rem 1.4rem;
+        padding: 0.7rem 1.4rem;
         border: 1px solid var(--border);
         border-radius: 999px;
         cursor: pointer;
@@ -294,26 +306,22 @@
             color 0.2s;
     }
 
-    /* Den runden Radio-Punkt unsichtbar machen (bleibt aber bedienbar) */
-    #vegan input {
+    /* Die Checkbox unsichtbar machen (bleibt aber bedienbar) */
+    .pills input {
         position: absolute;
         opacity: 0;
         pointer-events: none;
     }
 
-    #vegan label:hover {
-        border-color: var(--accent);
-    }
-
     /* Ausgewählt */
-    #vegan label:has(input:checked) {
+    .pills label:has(input:checked) {
         background-color: var(--accent);
         border-color: var(--accent);
         color: #fff;
     }
 
     /* Sichtbarer Fokus bei Bedienung mit Tastatur */
-    #vegan label:has(input:focus-visible) {
+    .pills label:has(input:focus-visible) {
         box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
@@ -331,45 +339,79 @@
         transition: background-color 0.2s;
     }
 
-    button[type="submit"]:hover {
-        background-color: #946565;
+    /* Hover nur bei Geräten mit echter Maus */
+    @media (hover: hover) {
+        .entfernen:hover {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+        }
+
+        .pills label:hover {
+            border-color: var(--accent);
+        }
+
+        button[type="submit"]:hover {
+            background-color: #946565;
+        }
     }
 
-    /* Handy: Namen untereinander */
-    @media (max-width: 560px) {
-        #form-background {
-            padding: 2rem 1.25rem;
+    /* Touch-Geräte: größere Tippflächen */
+    @media (pointer: coarse) {
+        #personen-kopf,
+        .form-name {
+            grid-template-columns: 1fr 1fr 2.5rem 2.5rem;
+        }
+
+        .entfernen {
+            width: 2.25rem;
+            height: 2.25rem;
+        }
+
+        input[type="checkbox"] {
+            width: 1.4rem;
+            height: 1.4rem;
+        }
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+        #form-lowest-back {
+            min-height: auto;
+            padding: 4rem 1.5rem;
+        }
+    }
+
+    /* Handy: Vor- und Nachname untereinander, Kind und Minus daneben */
+    @media (max-width: 640px) {
+        #form-lowest-back {
+            padding: 3.5rem 1rem;
+        }
+
+        #personen-kopf,
+        .form-name {
+            grid-template-columns: 1fr 2.5rem 2.5rem;
+        }
+
+        #personen-kopf span:first-child {
+            grid-column: 1;
         }
 
         .form-name {
-            flex-wrap: wrap;
+            grid-template-areas:
+                "vor  kind minus"
+                "nach kind minus";
+            row-gap: 0.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
         }
 
-        .form-name > :nth-child(-n + 2) {
-            flex-basis: 100%;
+        .form-name > :nth-child(1) { grid-area: vor; }
+        .form-name > :nth-child(2) { grid-area: nach; }
+        .form-name > :nth-child(3) { grid-area: kind; }
+        .form-name > :nth-child(4) { grid-area: minus; }
+
+        button[type="submit"] {
+            align-self: stretch;
         }
-    }
-
-    #invite-header {
-        text-align: center;
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-weight: 300;
-        font-size: 4rem;
-        letter-spacing: 0.03em;
-        margin: 10 0 5rem;
-    }
-
-    #invite-header::after {
-        content: "";
-        display: block;
-        width: 160px;
-        height: 2px;
-        margin: 1.5rem auto 0;
-        background: linear-gradient(
-            to right,
-            transparent,
-            var(--accent),
-            transparent
-        );
     }
 </style>

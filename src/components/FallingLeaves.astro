@@ -55,20 +55,17 @@ const leaves = Array.from({ length: 20 }, () => ({
         width: var(--size);
         height: var(--size);
         animation: fall var(--fall) linear infinite;
+        will-change: transform;
     }
 
     .leaf svg {
+        display: block;
         width: 100%;
         height: 100%;
         fill: var(--color);
         opacity: 0.7;
         animation: sway var(--sway) ease-in-out infinite alternate;
-    }
-
-    .vein {
-        fill: none;
-        stroke: rgba(255, 255, 255, 0.5);
-        stroke-width: 1;
+        will-change: transform;
     }
 
     @keyframes fall {
@@ -83,6 +80,13 @@ const leaves = Array.from({ length: 20 }, () => ({
         }
         to {
             transform: translateX(20px) rotate(25deg);
+        }
+    }
+
+    /* Handy: halb so viele Blätter, sonst wirkt der kleine Bildschirm unruhig */
+    @media (max-width: 640px) {
+        .leaf:nth-child(2n) {
+            display: none;
         }
     }
 

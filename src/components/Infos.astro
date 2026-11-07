@@ -19,14 +19,17 @@ const locations = [
 ---
 
 <div id="details-back">
-    <div id="invite-header">
-        <span>Details</span>
-    </div>
+    <h2 id="invite-header">Details</h2>
 
     <div class="columns">
         <div class="left">
             <div class="photo">
-                <Image src={photo} alt="Kim und Gabrijel Kontakt" />
+                <Image
+                    src={photo}
+                    alt="Kim und Gabrijel"
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 1024px) 100vw, 550px"
+                />
             </div>
         </div>
         <div class="right">
@@ -50,30 +53,30 @@ const locations = [
         </div>
     </div>
 </div>
+
 <style>
     #details-back {
         --accent: #a97a7a;
         --text: #3a3333;
         --border: #ddd2d2;
 
-        min-height: 100vh;
+        min-height: 100svh;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        padding: 3rem 1rem;
-        box-sizing: border-box;
+        padding: 5rem 1.5rem;
         background-color: #e6ccb2;
         color: var(--text);
     }
 
     #invite-header {
+        margin: 0 0 clamp(2.5rem, 6vw, 5rem);
         text-align: center;
         font-family: "Cormorant Garamond", Georgia, serif;
         font-weight: 300;
-        font-size: 4rem;
+        font-size: clamp(2.5rem, 7vw, 4rem);
         letter-spacing: 0.03em;
-        margin: 0 0 5rem;
     }
 
     #invite-header::after {
@@ -90,6 +93,7 @@ const locations = [
         );
     }
 
+    /* Desktop: Foto links, Karten rechts, Foto so hoch wie die Karten */
     .columns {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -144,7 +148,8 @@ const locations = [
         margin: 0.5rem 0;
         font-family: "Cormorant Garamond", Georgia, serif;
         font-weight: 400;
-        font-size: 2rem;
+        font-size: clamp(1.6rem, 3vw, 2rem);
+        line-height: 1.2;
     }
 
     .time {
@@ -159,7 +164,7 @@ const locations = [
 
     .location-card a {
         display: inline-block;
-        padding: 0.6rem 1.4rem;
+        padding: 0.7rem 1.5rem;
         border: 1px solid var(--accent);
         border-radius: 999px;
         color: var(--accent);
@@ -169,25 +174,60 @@ const locations = [
             color 0.2s;
     }
 
-    .location-card a:hover {
-        background: var(--accent);
-        color: white;
+    @media (hover: hover) {
+        .location-card a:hover {
+            background: var(--accent);
+            color: white;
+        }
     }
 
-    @media (max-width: 800px) {
+    /* Tablet: Foto oben in voller Breite, Karten nebeneinander darunter */
+    @media (max-width: 1024px) {
+        #details-back {
+            min-height: auto;
+            padding: 4rem 1.5rem;
+        }
+
         .columns {
             grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 760px;
         }
 
         .photo {
             position: static;
-            width: min(100%, 380px);
+            aspect-ratio: 3 / 2;
+        }
+
+        .photo :global(img) {
+            transform: scale(1.1);
+        }
+
+        .right {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    /* Handy: alles untereinander, Foto im Hochformat */
+    @media (max-width: 640px) {
+        #details-back {
+            padding: 3.5rem 1rem;
+        }
+
+        .photo {
+            width: min(100%, 420px);
             aspect-ratio: 4 / 5;
             margin: 0 auto;
         }
 
-        #invite-header {
-            font-size: 3rem;
+        .right {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .location-card {
+            padding: 1.75rem 1.25rem;
         }
     }
 </style>

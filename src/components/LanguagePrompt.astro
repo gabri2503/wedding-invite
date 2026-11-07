@@ -11,19 +11,27 @@ const flags = [
 ];
 ---
 
-<dialog id="language-prompt">
+<dialog
+  id="language-prompt"
+  aria-label="Sprache wählen · Odaberi jezik · Chọn ngôn ngữ"
+>
   <div class="flags">
-    {flags.map((f) => (
-      <a href={`/${f.code}/`} data-lang={f.code}>
-        <Image src={f.src} alt="" width={48} />
-        <span>{f.label}</span>
-      </a>
-    ))}
+    {
+      flags.map((f) => (
+        <a href={`/${f.code}/`} data-lang={f.code}>
+          <Image src={f.src} alt="" width={96} />
+          <span>{f.label}</span>
+        </a>
+      ))
+    }
   </div>
 </dialog>
 
 <script>
-  const dialog = document.getElementById("language-prompt") as HTMLDialogElement;
+  const dialog = document.getElementById(
+    "language-prompt",
+  ) as HTMLDialogElement;
+
   if (!localStorage.getItem("lang")) {
     dialog.showModal();
 
@@ -36,45 +44,61 @@ const flags = [
 </script>
 
 <style>
-  .flags :global(img) {
-    width: 48px;
-    height: 32px;
-    object-fit: cover;
-    border-radius: 3px;
-  }
-
+  /* Alle Größen in em: font-size steuert die Größe des ganzen Dialogs */
   #language-prompt {
-    transform: scale(1.3);
+    font-size: 1.2rem;
+    width: min(90vw, 24em);
+    padding: 1.5em 1em;
     border: none;
     border-radius: 12px;
-    padding: 1.5rem;
     text-align: center;
   }
 
   #language-prompt::backdrop {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-  }
-
-  #language-prompt::backdrop {
-    background: rgba(0, 0, 0, 0.4);
   }
 
   .flags {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
-    margin-top: 1rem;
+    gap: 1em 1.5em;
   }
 
   .flags a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.4em;
+    padding: 0.4em;
+    border-radius: 8px;
     color: inherit;
     text-decoration: none;
+  }
+
+  .flags a:focus-visible {
+    outline: 2px solid #a97a7a;
+    outline-offset: 2px;
+  }
+
+  .flags :global(img) {
+    width: 3em;
+    height: 2em;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+
+  @media (hover: hover) {
+    .flags a:hover {
+      background-color: #f2eada;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #language-prompt {
+      font-size: 1rem;
+    }
   }
 </style>

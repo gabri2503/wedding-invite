@@ -10,14 +10,17 @@ const t = ui[lang];
     <p class="date">{t.date}</p>
     <div class="line" aria-hidden="true"></div>
     <p class="thanks">{t.footerNote}</p>
-    <a href="#" class="top">{t.backToTop}</a>
+    <a href="#top" class="top">{t.backToTop}</a>
 </footer>
 
 <style>
     #footer {
-        padding: 5rem 1rem 2rem;
-        background-color: #b08968;
-        color: #f2eada;
+        --footer-bg: #b08968;
+        --footer-text: #f2eada;
+
+        padding: 5rem 1.5rem 3rem;
+        background-color: var(--footer-bg);
+        color: var(--footer-text);
         text-align: center;
     }
 
@@ -25,14 +28,14 @@ const t = ui[lang];
         margin: 0;
         font-family: "Cormorant Garamond", Georgia, serif;
         font-weight: 300;
-        font-size: 2.8rem;
+        font-size: clamp(2rem, 6vw, 2.8rem);
+        line-height: 1.2;
     }
 
     .date {
         margin: 0.5rem 0 0;
         font-size: 0.85rem;
         letter-spacing: 0.25em;
-        opacity: 0.85;
     }
 
     .line {
@@ -42,7 +45,7 @@ const t = ui[lang];
         background: linear-gradient(
             to right,
             transparent,
-            #f2eada,
+            var(--footer-text),
             transparent
         );
     }
@@ -51,15 +54,15 @@ const t = ui[lang];
         max-width: 32rem;
         margin: 0 auto 2rem;
         font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 1.3rem;
+        font-size: clamp(1.15rem, 3vw, 1.3rem);
         font-style: italic;
         line-height: 1.5;
     }
 
     .top {
         display: inline-block;
-        padding: 0.5rem 1.4rem;
-        border: 1px solid rgba(242, 234, 218, 0.5);
+        padding: 0.75rem 1.6rem;
+        border: 1px solid rgba(242, 234, 218, 0.6);
         border-radius: 999px;
         color: inherit;
         font-size: 0.8rem;
@@ -70,14 +73,20 @@ const t = ui[lang];
             color 0.2s;
     }
 
-    .top:hover {
-        background-color: #f2eada;
-        color: #5c6b4f;
+    @media (hover: hover) {
+        .top:hover {
+            background-color: var(--footer-text);
+            color: var(--footer-bg);
+        }
     }
 
-    .small {
-        margin: 4rem 0 0;
-        font-size: 0.75rem;
-        opacity: 0.6;
+    @media (max-width: 640px) {
+        #footer {
+            padding: 4rem 1rem 2.5rem;
+        }
+
+        .line {
+            margin: 1.5rem auto;
+        }
     }
 </style>
