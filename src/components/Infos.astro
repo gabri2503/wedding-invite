@@ -1,25 +1,30 @@
 ---
 import { Image } from "astro:assets";
 import photo from "../assets/IMG_4569.jpeg";
+import { ui, type Lang } from "../i18n/translations.ts";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+
 
 const locations = [
     {
-        title: "Trauung",
+        title: t.trauung,
         name: "St. Marien",
-        time: "13:00 Uhr",
+        time: t.trauung_time,
         address: "Marienkirchplatz 30, 41460 Neuss",
     },
     {
-        title: "Feier",
+        title: t.feier,
         name: "Paul Ludowigs Haus",
-        time: "ab 17:00 Uhr",
+        time: t.party_time,
         address: "Am Sportplatz 26, 42489 Wülfrath",
     },
 ];
 ---
 
 <div id="details-back">
-    <h2 id="invite-header">Details</h2>
+    <h2 id="invite-header">{t.details}</h2>
 
     <div class="columns">
         <div class="left">
@@ -66,7 +71,7 @@ const locations = [
         justify-content: center;
         align-items: center;
         padding: 5rem 1.5rem;
-        background-color: #e6ccb2;
+        background-color: #e2d5c7;
         color: var(--text);
     }
 

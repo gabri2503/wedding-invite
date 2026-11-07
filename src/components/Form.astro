@@ -1,15 +1,18 @@
 ---
+import { ui, type Lang } from "../i18n/translations.ts";
 
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
 ---
 
 <div id="form-lowest-back">
     <h2 id="invite-header">Einladung</h2>
 
     <div id="form-background">
-        <form action="">
+        <form action="" autocomplete="off">
             <div id="personen-kopf">
-                <span>Name*</span>
-                <span>Kind</span>
+                <span>{t.name}*</span>
+                <span>{t.kind}</span>
             </div>
             <div class="form-name">
                 <div>
@@ -17,7 +20,7 @@
                         type="text"
                         name="personen[0][vorname]"
                         required
-                        placeholder="Vorname"
+                        placeholder={t.vorname}
                         autocomplete="given-name"
                     />
                 </div>
@@ -26,7 +29,7 @@
                         type="text"
                         name="personen[0][nachname]"
                         required
-                        placeholder="Nachname"
+                        placeholder={t.nachname}
                         autocomplete="family-name"
                     />
                 </div>
@@ -41,10 +44,14 @@
                     type="button"
                     class="entfernen"
                     aria-label="Person entfernen"
-                    hidden>−</button
+                    hidden
                 >
+                    −
+                </button>
             </div>
-            <button type="button" id="hinzufuegen">Person hinzufügen</button>
+            <button type="button" id="hinzufuegen">
+                {t.add}
+            </button>
 
             <div id="ernaehrung" class="pills">
                 <label>
@@ -53,56 +60,74 @@
                         name="ernaehrung"
                         value="vegetarisch"
                     />
-                    Vegetarisch
+                    {t.vegetarisch}
                 </label>
                 <label>
                     <input type="checkbox" name="ernaehrung" value="vegan" />
-                    Vegan
+                    {t.vegan}
                 </label>
             </div>
 
-            <label for="wuensche">Sonstige Wünsche</label>
+            <label for="wuensche">{t.sonstige_wuensche}</label>
             <textarea
                 id="wuensche"
                 name="wuensche"
                 rows="4"
-                placeholder="Teile hier sonstiges wie Allergien oder andere Wünsche!"
+                placeholder={t.sonst}
             ></textarea>
 
             <div id="zusage" class="pills">
                 <label>
-                    <input type="checkbox" name="zusage" value="yes" />
-                    Sagen zu
+                    <input type="radio" name="zusage" value="yes" required />
+                    {t.zusage}
                 </label>
                 <label>
-                    <input type="checkbox" name="zusage" value="no" />
-                    Sagen ab
+                    <input type="radio" name="zusage" value="no" />
+                    {t.absage}
                 </label>
             </div>
-
-            <button type="submit">Senden</button>
+            <input
+                type="text"
+                name="website"
+                class="honeypot"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+            />
+            <button
+                type="submit"
+                data-sending={t.wird_gesendet}
+                data-success={t.danke}
+                data-error={t.fehler}
+            >
+                {t.senden}
+            </button>
         </form>
     </div>
 </div>
 
 <script>
-    // In jeder Pillen-Gruppe darf höchstens eine Option gewählt sein
-    document.querySelectorAll(".pills").forEach((gruppe) => {
-        const boxen = gruppe.querySelectorAll<HTMLInputElement>("input");
-        boxen.forEach((box) => {
-            box.addEventListener("change", () => {
-                if (box.checked) {
-                    boxen.forEach((andere) => {
-                        if (andere !== box) andere.checked = false;
-                    });
-                }
-            });
+    import { createClient } from "@supabase/supabase-js";
+
+    const supabase = createClient(
+        import.meta.env.PUBLIC_SUPABASE_URL,
+        import.meta.env.PUBLIC_SUPABASE_KEY,
+    );
+
+    const ernaehrung =
+        document.querySelectorAll<HTMLInputElement>("#ernaehrung input");
+    ernaehrung.forEach((box) => {
+        box.addEventListener("change", () => {
+            if (box.checked) {
+                ernaehrung.forEach((andere) => {
+                    if (andere !== box) andere.checked = false;
+                });
+            }
         });
     });
 
     // Weitere Person hinzufügen
     const button = document.getElementById("hinzufuegen") as HTMLButtonElement;
-    let anzahl = 1;
 
     button.addEventListener("click", () => {
         const vorlage = document.querySelector(".form-name") as HTMLElement;
@@ -111,7 +136,6 @@
         neu.querySelectorAll("input").forEach((input) => {
             input.value = "";
             input.checked = false;
-            input.name = input.name.replace("[0]", `[${anzahl}]`);
         });
 
         const minus = neu.querySelector(".entfernen") as HTMLButtonElement;
@@ -119,13 +143,102 @@
         minus.addEventListener("click", () => neu.remove());
 
         button.before(neu);
-        anzahl++;
-
         neu.querySelector<HTMLInputElement>("input[type='text']")?.focus();
+    });
+
+    // Absenden an Supabase
+    const form = document.querySelector(
+        "#form-background form",
+    ) as HTMLFormElement;
+    const submit = form.querySelector(
+        'button[type="submit"]',
+    ) as HTMLButtonElement;
+    const submitText = submit.textContent ?? "Senden";
+
+    // Rückmeldung direkt im Button anzeigen, nach ein paar Sekunden zurücksetzen
+    function zeige(text: string, dauer = 4000) {
+        submit.textContent = text;
+        setTimeout(() => {
+            submit.textContent = submitText;
+            submit.disabled = false;
+        }, dauer);
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const honeypot = form.querySelector<HTMLInputElement>(
+            'input[name="website"]',
+        );
+        if (honeypot?.value) return;
+
+        const zusage = form.querySelector<HTMLInputElement>(
+            'input[name="zusage"]:checked',
+        )!;
+        const isVeggie = !!form.querySelector(
+            'input[name="ernaehrung"]:checked',
+        );
+        const msg =
+            (
+                form.querySelector("#wuensche") as HTMLTextAreaElement
+            ).value.trim() || null;
+
+        const device = matchMedia("(max-width: 640px)").matches
+            ? "mobile"
+            : matchMedia("(max-width: 1024px)").matches
+              ? "tablet"
+              : "desktop";
+
+        const rows = [...form.querySelectorAll<HTMLElement>(".form-name")].map(
+            (zeile) => {
+                const [vorname, nachname] =
+                    zeile.querySelectorAll<HTMLInputElement>(
+                        'input[type="text"]',
+                    );
+                const kind = zeile.querySelector<HTMLInputElement>(
+                    'input[type="checkbox"]',
+                );
+                return {
+                    firstname: vorname.value.trim(),
+                    lastname: nachname.value.trim(),
+                    is_child: kind?.checked ?? false,
+                    is_veggie: isVeggie,
+                    msg,
+                    is_attending: zusage.value === "yes",
+                    device,
+                };
+            },
+        );
+
+        submit.disabled = true;
+        submit.textContent = submit.dataset.sending + "...";
+
+        const { error } = await supabase.from("guests").insert(rows);
+
+        if (error) {
+            console.error(error);
+            zeige(submit.dataset.error!);
+            return;
+        }
+
+        form.reset();
+        form.querySelectorAll(".form-name").forEach((zeile, i) => {
+            if (i > 0) zeile.remove();
+        });
+        zeige("Danke für deine Antwort!", 6000);
     });
 </script>
 
 <style>
+    .honeypot {
+        position: absolute;
+        left: -9999px;
+    }
+
+    button[type="submit"]:disabled {
+        opacity: 0.6;
+        cursor: progress;
+    }
     #form-lowest-back {
         /* Farben an einer Stelle */
         --accent: #a97a7a;
@@ -139,9 +252,13 @@
         justify-content: center;
         align-items: center;
         padding: 5rem 1.5rem;
-        background-color: #ead9cb;
+        background-color: #e5dad2;
         color: var(--text);
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-family:
+            system-ui,
+            -apple-system,
+            "Segoe UI",
+            sans-serif;
     }
 
     #invite-header {
@@ -306,7 +423,7 @@
             color 0.2s;
     }
 
-    /* Die Checkbox unsichtbar machen (bleibt aber bedienbar) */
+    /* Checkbox bzw. Radio unsichtbar machen (bleibt aber bedienbar) */
     .pills input {
         position: absolute;
         opacity: 0;
@@ -405,10 +522,18 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .form-name > :nth-child(1) { grid-area: vor; }
-        .form-name > :nth-child(2) { grid-area: nach; }
-        .form-name > :nth-child(3) { grid-area: kind; }
-        .form-name > :nth-child(4) { grid-area: minus; }
+        .form-name > :nth-child(1) {
+            grid-area: vor;
+        }
+        .form-name > :nth-child(2) {
+            grid-area: nach;
+        }
+        .form-name > :nth-child(3) {
+            grid-area: kind;
+        }
+        .form-name > :nth-child(4) {
+            grid-area: minus;
+        }
 
         button[type="submit"] {
             align-self: stretch;

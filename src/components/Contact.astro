@@ -1,10 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import photo from "../assets/IMG_4620_copy.jpg";
+import { ui, type Lang } from "../i18n/translations.ts";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
 
 const contacts = [
   {
-    name: "Kim",
+    name: t.name_kim,
     phone: "+49 1520 2000872",
     mail: "kim.mai1411@yahoo.com",
   },
@@ -17,7 +21,7 @@ const contacts = [
 ---
 
 <div id="contact-back">
-  <h2 class="section-header">Kontakt</h2>
+  <h2 class="section-header">{t.contact}</h2>
 
   <div class="columns">
     <div class="left">
