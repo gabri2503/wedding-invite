@@ -6,7 +6,7 @@ const t = ui[lang];
 ---
 
 <div id="form-lowest-back">
-    <h2 id="invite-header">Einladung</h2>
+    <h2 id="invite-header">{t.navInvite}</h2>
 
     <div id="form-background">
         <form action="" autocomplete="off">
@@ -225,7 +225,7 @@ const t = ui[lang];
         form.querySelectorAll(".form-name").forEach((zeile, i) => {
             if (i > 0) zeile.remove();
         });
-        zeige("Danke für deine Antwort!", 6000);
+        zeige(submit.dataset.success!, 6000);
     });
 </script>
 
