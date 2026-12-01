@@ -5,6 +5,7 @@ import "@fontsource/cormorant-garamond/300.css";
 // import '@fontsource/cormorant-garamond/400-italic.css';
 import LanguagePrompt from "../components/LanguagePrompt.astro";
 import FallingLeaves from "../components/FallingLeaves.astro";
+import { base } from "../i18n/translations";
 
 const { lang = "de" } = Astro.props;
 ---
@@ -14,8 +15,7 @@ const { lang = "de" } = Astro.props;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/church.svg" />
-		<link rel="icon" href="/church.svg" />
+		<link rel="icon" type="image/svg+xml" href={`${base}church.svg`} />
 		<meta name="generator" content={Astro.generator} />
 		<title>Kim & Gabrijel</title>
 	</head>

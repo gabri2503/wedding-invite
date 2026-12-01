@@ -1,5 +1,6 @@
 export const languages = ["de", "hr", "vi"] as const;
 export type Lang = (typeof languages)[number];
+export const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 export const ui = {
   de: {

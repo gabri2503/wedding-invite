@@ -1,0 +1,9 @@
+---
+import { base } from '../i18n/translations';
+---
+<script is:inline define:vars={{ base }}>
+  const saved = localStorage.getItem('lang');
+  const lang = ['de', 'hr', 'vi'].includes(saved) ? saved : 'de';
+  location.replace(base + lang + '/');
+</script>
+<a href={`${base}de/`}>Weiter zur Einladung</a>
