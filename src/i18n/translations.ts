@@ -34,7 +34,8 @@ export const ui = {
     nachname: "Nachname",
     wird_gesendet: "Wird gesendet",
     fehler: "Fehler - bitte nochmal versuchen",
-    danke: "Danke für deine Antwort!"
+    danke: "Danke für deine Antwort!",
+    route: "Route anzeigen"
   },
   
   hr: {
@@ -68,7 +69,8 @@ export const ui = {
     nachname: "Prezime",
     wird_gesendet: "Šalje se",
     fehler: "Greška - molimo pokušajte ponovno",
-    danke: "Hvala na odgovoru!"
+    danke: "Hvala na odgovoru!",
+    route: "Prikaži rutu"
     },
 
   vi: {
@@ -102,6 +104,7 @@ export const ui = {
     nachname: "Họ",
     wird_gesendet: "Đang gửi",
     fehler: "Lỗi - vui lòng thử lại",
-    danke: "Cảm ơn quý khách đã xác nhận!"
+    danke: "Cảm ơn quý khách đã xác nhận!",
+    route: "Chỉ đường"
     }
 };
