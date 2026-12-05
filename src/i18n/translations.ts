@@ -96,7 +96,7 @@ export const ui = {
     absage: "Tôi không thể tham dự",
     senden: "Gửi đi",
     name: "Tên",
-    footerNote: "Chúng tôi rất mong được đón tiếp mọi người!",
+    footerNote: "Chúng tôi rất mong được đón tiếp quý khách!",
     backToTop: "Quay lại đầu trang",
     party_time: "Bắt đầu từ 17:00 giờ",
     trauung_time: "13:00 giờ",
